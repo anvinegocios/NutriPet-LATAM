@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriPet Colombia | Consultoría Nutricional Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" onerror="this.remove()">
+<style>
+:root {
+  --verde:#2D6A4F; --verde2:#52B788; --verde3:#95D5B2; --crema:#FAF3E0;
+  --dorado:#C8963E; --cafe:#5C3D2E; --gris:#4A5568; --blanco:#fff;
+  --shadow:0 4px 24px rgba(45,106,79,0.13); --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans','Segoe UI','Helvetica Neue',Arial,sans-serif;background:var(--crema);color:var(--cafe);min-height:100vh;}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--verde),#1B4332);color:#fff;padding:22px 40px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo-icon{font-size:38px;}
+.logo-text h1{font-family:'Playfair Display','Georgia','Times New Roman',serif;font-size:24px;font-weight:700;}
+.logo-text span{font-size:11px;opacity:.75;letter-spacing:2px;text-transform:uppercase;}
+.badge-h{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:7px 15px;border-radius:30px;font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+
+/* CONTAINER */
+.container{max-width:1100px;margin:0 auto;padding:36px 22px;}
+
+/* STEPS */
+.steps{display:flex;align-items:center;justify-content:center;margin-bottom:36px;}
+.step{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.step-circle{width:40px;height:40px;border-radius:50%;background:#D1E8D9;color:var(--verde);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;border:2px solid #D1E8D9;transition:all .3s;}
+.step.active .step-circle{background:var(--verde);color:#fff;border-color:var(--verde);box-shadow:0 0 0 4px rgba(45,106,79,.2);}
+.step.done .step-circle{background:var(--verde2);color:#fff;border-color:var(--verde2);}
+.step-label{font-size:11px;color:var(--gris);font-weight:500;white-space:nowrap;}
+.step.active .step-label{color:var(--verde);font-weight:600;}
+.step-line{width:70px;height:2px;background:#D1E8D9;margin-bottom:18px;}
+.step-line.done{background:var(--verde2);}
+
+/* CARD */
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:30px;margin-bottom:22px;}
+.card-title{font-family:'Playfair Display','Georgia','Times New Roman',serif;font-size:21px;color:var(--verde);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+
+/* FORM */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.form-row-3{grid-template-columns:1fr 1fr 1fr;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-group label{font-size:12px;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:.8px;}
+.form-group input,.form-group select{padding:11px 14px;border:2px solid #E8F5EE;border-radius:10px;font-family:'DM Sans','Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:15px;color:var(--cafe);background:#FAFFFE;transition:border .2s;outline:none;-webkit-appearance:auto;appearance:auto;}
+.form-group input:focus,.form-group select:focus{border-color:var(--verde2);background:#fff;}
+.help-text{font-size:11px;color:#999;margin-top:1px;}
+
+/* PET SELECTOR */
+.pet-selector{display:flex;gap:18px;margin-bottom:22px;}
+.pet-card{flex:1;border:3px solid #E8F5EE;border-radius:var(--r);padding:22px;cursor:pointer;text-align:center;transition:all .22s;background:#fff;}
+.pet-card:hover{border-color:var(--verde2);transform:translateY(-2px);}
+.pet-card.selected{border-color:var(--verde);background:linear-gradient(135deg,#F0FFF4,#E8FFF2);box-shadow:0 4px 20px rgba(45,106,79,.14);}
+.pet-card .pe{font-size:54px;margin-bottom:9px;display:block;}
+.pet-card h3{font-family:'Playfair Display','Georgia','Times New Roman',serif;font-size:19px;color:var(--verde);}
+.pet-card p{font-size:12px;color:var(--gris);margin-top:4px;}
+
+/* DIET SELECT */
+.diet-selector{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:18px;}
+.diet-opt{border:2px solid #E8F5EE;border-radius:12px;padding:16px 12px;cursor:pointer;text-align:center;transition:all .2s;background:#fff;}
+.diet-opt:hover{border-color:var(--verde2);}
+.diet-opt.selected{border-color:var(--verde);background:#F0FFF4;}
+.diet-opt .di{font-size:28px;margin-bottom:7px;display:block;}
+.diet-opt h4{font-size:13px;font-weight:600;color:var(--verde);}
+.diet-opt p{font-size:11px;color:var(--gris);margin-top:3px;}
+
+/* PATOLOGÍAS */
+.pat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.pat-check{display:flex;align-items:center;gap:9px;padding:11px 13px;border:2px solid #E8F5EE;border-radius:10px;cursor:pointer;transition:all .2s;background:#fff;}
+.pat-check:hover{border-color:var(--verde2);}
+.pat-check.selected{border-color:var(--dorado);background:#FFFDF0;}
+.chkbox{width:20px;height:20px;border:2px solid #CBD5E0;border-radius:5px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;font-size:12px;}
+.pat-check.selected .chkbox{background:var(--dorado);border-color:var(--dorado);color:#fff;}
+.pat-check span{font-size:13px;font-weight:500;}
+
+/* BUTTONS */
+.btn{padding:13px 30px;border-radius:50px;font-family:'DM Sans','Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .22s;letter-spacing:.4px;}
+.btn-primary{background:var(--verde);color:#fff;}
+.btn-primary:hover{background:#1B4332;transform:translateY(-1px);box-shadow:0 6px 20px rgba(45,106,79,.3);}
+.btn-secondary{background:transparent;color:var(--verde);border:2px solid var(--verde);}
+.btn-secondary:hover{background:#F0FFF4;}
+.btn-gold{background:var(--dorado);color:#fff;}
+.btn-gold:hover{background:#A37830;}
+.btn-whats{background:#25D366;color:#fff;}
+.btn-whats:hover{background:#128C7E;}
+.btn-row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px;}
+
+/* RESULTADO header */
+.res-header{background:linear-gradient(135deg,var(--verde),#1B4332);color:#fff;padding:30px;border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.res-titulo h2{font-family:'Playfair Display','Georgia','Times New Roman',serif;font-size:26px;margin-bottom:4px;}
+.res-titulo p{opacity:.8;font-size:13px;}
+.mascota-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:9px 18px;border-radius:50px;font-size:13px;font-weight:500;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0;}
+.stat-card{background:#fff;border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow);}
+.stat-val{font-family:'Playfair Display','Georgia','Times New Roman',serif;font-size:26px;color:var(--verde);font-weight:700;}
+.stat-label{font-size:10px;color:var(--gris);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;}
+
+/* WEEK TABS */
+.week-tabs{display:flex;gap:7px;margin-bottom:18px;flex-wrap:wrap;}
+.week-tab{padding:9px 22px;border-radius:50px;border:2px solid #E8F5EE;background:#fff;cursor:pointer;font-weight:600;font-size:13px;color:var(--gris);transition:all .2s;}
+.week-tab:hover{border-color:var(--verde2);color:var(--verde);}
+.week-tab.active{background:var(--verde);border-color:var(--verde);color:#fff;}
+
+/* DAYS GRID */
+.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:22px;}
+.day-btn{border-radius:10px;border:2px solid #E8F5EE;background:#fff;cursor:pointer;font-weight:600;font-size:13px;color:var(--gris);transition:all .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;}
+.day-btn .dn{font-size:17px;font-weight:700;}
+.day-btn .dl{font-size:9px;text-transform:uppercase;opacity:.7;}
+.day-btn:hover{border-color:var(--verde2);transform:scale(1.04);}
+.day-btn.active{background:var(--verde);border-color:var(--verde);color:#fff;}
+
+/* DAY DETAIL */
+.day-detail-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px;}
+.day-detail-header{background:linear-gradient(90deg,var(--verde3),var(--verde2));padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.day-detail-header h3{font-family:'Playfair Display','Georgia','Times New Roman',serif;font-size:19px;color:var(--verde);}
+.day-kcal-bar{font-size:12px;color:var(--cafe);font-weight:600;}
+
+/* MEALS */
+.comidas-container{padding:0;}
+.comida-bloque{border-bottom:1px solid #F0F4F1;padding:20px 24px;}
+.comida-bloque:last-child{border-bottom:none;}
+.comida-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.comida-time{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--verde2);font-weight:700;}
+.comida-kcal-badge{background:#F0FFF4;border:1px solid var(--verde3);border-radius:20px;padding:3px 12px;font-size:11px;color:var(--verde);font-weight:700;}
+.comida-name{font-size:18px;font-weight:700;color:var(--cafe);margin-bottom:6px;}
+.comida-desc{font-size:13px;color:var(--gris);line-height:1.6;margin-bottom:12px;}
+
+/* INGREDIENTES TABLE */
+.ing-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:13px;}
+.ing-table thead tr{background:#F0FFF4;}
+.ing-table th{padding:7px 12px;text-align:left;font-weight:700;color:var(--verde);font-size:11px;text-transform:uppercase;letter-spacing:.6px;}
+.ing-table td{padding:7px 12px;border-bottom:1px solid #F0F4F1;color:var(--cafe);}
+.ing-table tbody tr:hover{background:#FAFFFE;}
+.ing-table td:nth-child(2){font-weight:700;color:var(--verde);text-align:center;}
+.ing-table td:nth-child(3){font-size:12px;color:var(--gris);}
+.ing-icon{margin-right:5px;}
+
+/* TAGS */
+.meal-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
+.tag{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+.tag-p{background:#FEF3C7;color:#92400E;}
+.tag-v{background:#D1FAE5;color:#065F46;}
+.tag-o{background:#EDE9FE;color:#5B21B6;}
+.tag-c{background:#FEE2E2;color:#991B1B;}
+.tag-com{background:#DBEAFE;color:#1E40AF;}
+.tag-vit{background:#FCE7F3;color:#9D174D;}
+.tag-f{background:#FFF7ED;color:#C2410C;}
+
+/* SEMANA PROT PILL */
+.sem-pill{display:inline-flex;align-items:center;gap:6px;background:#F0FFF4;border:1px solid var(--verde2);border-radius:20px;padding:5px 13px;font-size:12px;color:var(--verde);font-weight:600;margin-bottom:14px;}
+
+/* ALERTAS */
+.alert-box{background:#FFFBEB;border:2px solid #FCD34D;border-radius:12px;padding:14px 18px;margin-bottom:18px;display:flex;gap:11px;align-items:flex-start;}
+.alert-icon{font-size:20px;flex-shrink:0;}
+.alert-text h4{font-size:13px;font-weight:700;color:#92400E;margin-bottom:3px;}
+.alert-text p{font-size:12px;color:#78350F;line-height:1.5;}
+
+/* SUPLEMENTOS */
+.suplem-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:14px;}
+.suplem-card{border:1px solid #E8F5EE;border-radius:10px;padding:13px;background:#fff;}
+.suplem-card .se{font-size:22px;margin-bottom:5px;display:block;}
+.suplem-card h5{font-size:13px;font-weight:700;color:var(--verde);}
+.suplem-card p{font-size:11px;color:var(--gris);margin-top:2px;line-height:1.5;}
+
+/* LISTA NEGRA */
+.lista-negra{background:#FFF5F5;border:2px solid #FC8181;border-radius:12px;padding:14px 18px;margin-top:14px;}
+.lista-negra h4{color:#C53030;font-size:13px;font-weight:700;margin-bottom:9px;}
+.ln-items{display:flex;flex-wrap:wrap;gap:7px;}
+.proh-tag{background:#FED7D7;color:#C53030;padding:3px 11px;border-radius:20px;font-size:11px;font-weight:600;}
+
+/* ACCIONES */
+.acciones-card{background:linear-gradient(135deg,#1B4332,var(--verde));border-radius:var(--r);padding:30px;color:#fff;margin-top:22px;}
+.acciones-card h3{font-family:'Playfair Display','Georgia','Times New Roman',serif;font-size:21px;margin-bottom:7px;}
+.acciones-card p{opacity:.8;font-size:13px;margin-bottom:18px;}
+.acciones-btns{display:flex;gap:11px;flex-wrap:wrap;}
+
+/* LOADING */
+#loading{display:none;text-align:center;padding:60px 20px;}
+.spinner{width:54px;height:54px;border:4px solid #D1FAE5;border-top-color:var(--verde);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 18px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* SECTION */
+.section{display:none;} .section.active{display:block;}
+
+/* FOOTER */
+footer{background:var(--cafe);color:rgba(255,255,255,.7);text-align:center;padding:22px;font-size:11px;margin-top:36px;}
+footer strong{color:#fff;}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .form-row,.form-row-3,.diet-selector{grid-template-columns:1fr;}
+  .pet-selector{flex-direction:column;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .days-grid{grid-template-columns:repeat(4,1fr);}
+  .suplem-grid{grid-template-columns:1fr 1fr;}
+  .pat-grid{grid-template-columns:1fr;}
+  header{padding:14px 18px;flex-direction:column;gap:9px;text-align:center;}
+  .container{padding:18px 14px;}
+  .ing-table{font-size:12px;}
+}
+
+/* PRINT */
+@media print{
+  header,.steps,.btn-row,.acciones-card,.week-tabs,.days-grid,footer,#loading,.sem-pill,#seccion1,#seccion2,#seccion3{display:none!important;}
+  body{background:#fff;font-size:12px;}
+  .card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid;}
+  .comida-bloque{page-break-inside:avoid;}
+  .day-detail-card{box-shadow:none;border:1px solid #ddd;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🌿</span>
+    <div class="logo-text">
+      <h1>NutriPet Colombia</h1>
+      <span>Consultoría Nutricional Profesional</span>
+    </div>
+  </div>
+  <div class="badge-h">AAFCO · FEDIAF 2024 · NRC · WSAVA</div>
+</header>
+
+<div class="container">
+
+<!-- STEPS -->
+<div class="steps" id="stepsBar">
+  <div class="step active" id="st1"><div class="step-circle">1</div><div class="step-label">Mascota</div></div>
+  <div class="step-line" id="ln1"></div>
+  <div class="step" id="st2"><div class="step-circle">2</div><div class="step-label">Salud</div></div>
+  <div class="step-line" id="ln2"></div>
+  <div class="step" id="st3"><div class="step-circle">3</div><div class="step-label">Alimentación</div></div>
+  <div class="step-line" id="ln3"></div>
+  <div class="step" id="st4"><div class="step-circle">4</div><div class="step-label">Plan Mensual</div></div>
+</div>
+
+<!-- SECCIÓN 1 -->
+<div class="section active" id="seccion1">
+  <div class="card">
+    <div class="card-title">🐾 Datos de tu Mascota</div>
+    <div class="form-group" style="margin-bottom:14px;"><label>¿Es perro o gato?</label></div>
+    <div class="pet-selector">
+      <div class="pet-card selected" id="cardPerro" onclick="selTipo('perro')">
+        <span class="pe">🐶</span><h3>Perro</h3><p>Canis lupus familiaris</p>
+      </div>
+      <div class="pet-card" id="cardGato" onclick="selTipo('gato')">
+        <span class="pe">🐱</span><h3>Gato</h3><p>Felis catus</p>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre de la mascota</label>
+        <input type="text" id="nombre" placeholder="Ej: Max, Luna, Copito...">
+      </div>
+      <div class="form-group">
+        <label>Raza</label>
+        <select id="raza"></select>
+      </div>
+    </div>
+    <div class="form-row form-row-3">
+      <div class="form-group">
+        <label>Edad</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="number" id="edadNum" placeholder="0" min="0" max="25">
+          <select id="edadUnidad"><option value="meses">Meses</option><option value="anos" selected>Años</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Peso actual (kg)</label>
+        <input type="number" id="peso" placeholder="Ej: 8.5" step="0.1" min="0.5" max="90">
+      </div>
+      <div class="form-group">
+        <label>Sexo</label>
+        <select id="sexo">
+          <option value="macho_entero">Macho entero</option>
+          <option value="macho_castrado">Macho castrado</option>
+          <option value="hembra_entera">Hembra entera</option>
+          <option value="hembra_castrada">Hembra castrada</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nivel de Actividad</label>
+        <select id="actividad">
+          <option value="sedentario">Sedentario (poco ejercicio)</option>
+          <option value="moderado" selected>Moderado (paseos regulares)</option>
+          <option value="activo">Activo (ejercicio frecuente)</option>
+          <option value="muy_activo">Muy activo (deporte/trabajo)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Condición Corporal (BCS)</label>
+        <select id="bcs">
+          <option value="delgado">Muy delgado (BCS 1-3)</option>
+          <option value="ideal" selected>Ideal (BCS 4-5)</option>
+          <option value="sobrepeso">Sobrepeso (BCS 6-7)</option>
+          <option value="obeso">Obeso (BCS 8-9)</option>
+        </select>
+        <span class="help-text">Escala WSAVA/AAHA de condición corporal</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ciudad</label>
+        <select id="ciudad">
+          <option>Bogotá D.C.</option><option>Medellín</option><option>Cali</option>
+          <option>Barranquilla</option><option>Bucaramanga</option><option>Manizales</option>
+          <option>Pereira</option><option>Cartagena</option><option>Santa Marta</option>
+          <option>Pasto</option><option>Otra ciudad</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Nombre del Tutor</label>
+        <input type="text" id="tutor" placeholder="Tu nombre completo">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="irSec(2)">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 2 -->
+<div class="section" id="seccion2">
+  <div class="card">
+    <div class="card-title">🏥 Estado de Salud y Patologías</div>
+    <p style="color:var(--gris);margin-bottom:18px;font-size:13px;">Selecciona todas las condiciones que apliquen. Esto personalizará las cantidades y los alimentos del plan.</p>
+    <div class="pat-grid" id="patGrid"></div>
+    <div class="form-row" style="margin-top:18px;">
+      <div class="form-group">
+        <label>Medicamentos actuales</label>
+        <input type="text" id="medicamentos" placeholder="Ej: omeprazol, antibiótico... (opcional)">
+      </div>
+      <div class="form-group">
+        <label>Observaciones</label>
+        <input type="text" id="observaciones" placeholder="Pelo opaco, vómitos, mucha sed... (opcional)">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="irSec(1)">← Volver</button>
+      <button class="btn btn-primary" onclick="irSec(3)">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 3 -->
+<div class="section" id="seccion3">
+  <div class="card">
+    <div class="card-title">🍽️ Tipo de Alimentación</div>
+    <div class="diet-selector">
+      <div class="diet-opt selected" id="dietNatural" onclick="selDieta('natural')">
+        <span class="di">🥩</span><h4>Dieta Natural (BARF/Cocida)</h4>
+        <p>Alimentos frescos, crudos o cocidos con cantidades exactas</p>
+      </div>
+      <div class="diet-opt" id="dietComercial" onclick="selDieta('comercial')">
+        <span class="di">🏪</span><h4>Alimento Comercial</h4>
+        <p>Croquetas/latas de marcas disponibles en Colombia</p>
+      </div>
+      <div class="diet-opt" id="dietMixta" onclick="selDieta('mixta')">
+        <span class="di">⚖️</span><h4>Dieta Mixta</h4>
+        <p>Natural en la noche + Comercial en la mañana (50/50)</p>
+      </div>
+    </div>
+    <div id="infoMixta" style="display:none;" class="alert-box">
+      <span class="alert-icon">⏰</span>
+      <div class="alert-text">
+        <h4>Regla de Separación (Dieta Mixta)</h4>
+        <p>Croquetas en la <strong>mañana</strong> y dieta natural en la <strong>noche</strong>. Nunca en el mismo plato. Digestión diferencial: croquetas 10-12h, natural 2-4h.</p>
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:14px;">
+      <div class="form-group">
+        <label>Presupuesto mensual (COP)</label>
+        <select id="presupuesto">
+          <option value="bajo">Bajo (hasta $80.000/mes)</option>
+          <option value="medio" selected>Medio ($80.000 – $200.000/mes)</option>
+          <option value="alto">Alto (más de $200.000/mes)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Suplementos</label>
+        <select id="suplementos">
+          <option value="no">No por ahora</option>
+          <option value="basico" selected>Básicos (Omega-3, calcio)</option>
+          <option value="completo">Completo (todos los indicados)</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="irSec(2)">← Volver</button>
+      <button class="btn btn-primary" onclick="generarPlan()">🌿 Generar Plan Nutricional</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="spinner"></div>
+  <p style="color:var(--verde);font-size:17px;font-weight:600;">Calculando el plan personalizado...</p>
+  <p style="color:var(--gris);margin-top:7px;font-size:13px;">Aplicando estándares AAFCO · FEDIAF 2024 · NRC 2006 · WSAVA</p>
+</div>
+
+<!-- SECCIÓN 4: RESULTADO -->
+<div class="section" id="seccion4">
+<div id="resultado" style="display:none;">
+
+  <div class="res-header">
+    <div class="res-titulo">
+      <h2 id="res-titulo">Plan Nutricional</h2>
+      <p id="res-subtitulo"></p>
+    </div>
+    <div class="mascota-badge" id="res-badge"></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-val" id="res-rer">—</div><div class="stat-label">RER (kcal/día)</div></div>
+    <div class="stat-card"><div class="stat-val" id="res-rem">—</div><div class="stat-label">EM (kcal/día)</div></div>
+    <div class="stat-card"><div class="stat-val" id="res-gramos">—</div><div class="stat-label">Gramos/día</div></div>
+    <div class="stat-card"><div class="stat-val" id="res-comidas">—</div><div class="stat-label">Comidas/día</div></div>
+  </div>
+
+  <div id="alertasPat"></div>
+
+  <div class="card" style="padding:22px;">
+    <div class="card-title">📅 Plan Mensual — Selecciona semana y día</div>
+    <div class="week-tabs">
+      <button class="week-tab active" onclick="selSemana(1,this)">Semana 1</button>
+      <button class="week-tab" onclick="selSemana(2,this)">Semana 2</button>
+      <button class="week-tab" onclick="selSemana(3,this)">Semana 3</button>
+      <button class="week-tab" onclick="selSemana(4,this)">Semana 4</button>
+    </div>
+    <div class="sem-pill" id="sem-pill">🍗 Semanas 1 y 3 — Proteína de Ave</div>
+    <div class="days-grid" id="diasGrid"></div>
+    <div class="day-detail-card" id="detalleCard">
+      <div class="day-detail-header">
+        <h3 id="detTitulo">—</h3>
+        <span class="day-kcal-bar" id="detKcal"></span>
+      </div>
+      <div class="comidas-container" id="detComidas"></div>
+    </div>
+  </div>
+
+  <div class="card" id="suplCard">
+    <div class="card-title">💊 Suplementos Recomendados</div>
+    <div class="suplem-grid" id="suplGrid"></div>
+    <div class="lista-negra">
+      <h4>🚫 Alimentos PROHIBIDOS para esta mascota</h4>
+      <div class="ln-items" id="lnItems"></div>
+    </div>
+  </div>
+
+  <div class="acciones-card">
+    <h3>📤 Compartir o Descargar este Plan</h3>
+    <p>Descarga el plan completo en PDF o compártelo directamente por WhatsApp con tu cliente.</p>
+    <div class="acciones-btns">
+      <button class="btn btn-gold" onclick="descargarPDF()">📄 Descargar PDF</button>
+      <button class="btn btn-whats" onclick="enviarWhatsApp()">💬 Enviar por WhatsApp</button>
+      <button class="btn btn-secondary" style="color:#fff;border-color:rgba(255,255,255,.5);" onclick="reiniciar()">🔄 Nuevo Plan</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</div><!-- end container -->
+
+<footer>
+  <strong>NutriPet Colombia</strong> · Consultoría Nutricional Basada en Evidencia · AAFCO, FEDIAF 2024, NRC 2006, WSAVA · Resolución ICA 061252/2020<br>
+  <span>Toda formulación comercial debe ser supervisada por un profesional matriculado en COMVEZCOL</span>
+</footer>
+
+<script>
+if(!Element.prototype.closest){Element.prototype.closest=function(s){var el=this;while(el&&el.nodeType===1){if(el.matches&&el.matches(s))return el;el=el.parentElement||el.parentNode;}return null;};}
+if(!Element.prototype.matches){Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector||function(){return false;};}
+// =====================================================
+// RAZAS
+// =====================================================
+var RAZAS_PERRO = ["Mestizo / Sin raza definida","Labrador Retriever","Golden Retriever",
+  "Pastor Alemán","Bulldog Francés","Poodle (Caniche)","Beagle","Chihuahua",
+  "Yorkshire Terrier","Boxer","Dálmata","Siberian Husky","Shih Tzu","Schnauzer",
+  "Rottweiler","Dachshund (Salchicha)","Cocker Spaniel","Border Collie","Gran Danés",
+  "Shar Pei","Pitbull / American Staffordshire","Doberman","Maltés","Bichon Frisé",
+  "Pug (Carlino)","Weimaraner","Malamute de Alaska","Samoyedo","Otra raza"];
+
+var RAZAS_GATO = ["Mestizo / Doméstico pelo corto","Mestizo / Doméstico pelo largo",
+  "Persa","Siamés","Maine Coon","Ragdoll","British Shorthair","Bengal","Sphynx",
+  "Scottish Fold","American Shorthair","Abisinio","Birmano","Noruego del Bosque",
+  "Ruso Azul","Angora Turco","Himalayo","Manx","Otra raza"];
+
+var DIAS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+var DIAS_C = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+
+// =====================================================
+// ESTADO
+// =====================================================
+var G = {
+  tipo:'perro', dieta:'natural', patologias:[],
+  rem:0, rer:0, gramos:0, comidas:2,
+  semana:1, dia:1
+};
+
+// =====================================================
+// INIT — llamada al final del body para garantizar compatibilidad offline
+// =====================================================
+
+function mostrarError(msg, fieldId){
+  // Mostrar error inline en lugar de alert() que puede estar bloqueado
+  var el = document.getElementById(fieldId);
+  if(el){
+    el.style.borderColor = '#FC8181';
+    el.style.background = '#FFF5F5';
+    el.focus();
+    var prev = el.previousElementSibling;
+    var errId = 'err-'+fieldId;
+    var existing = document.getElementById(errId);
+    if(existing) existing.remove();
+    var errEl = document.createElement('div');
+    errEl.id = errId;
+    errEl.textContent = '⚠️ '+msg;
+    errEl.style.cssText = 'color:#C53030;font-size:12px;margin-top:4px;font-weight:600;';
+    el.parentNode.appendChild(errEl);
+    setTimeout(function(){
+      el.style.borderColor='';
+      el.style.background='';
+      var e2=document.getElementById(errId);
+      if(e2) e2.remove();
+    }, 3000);
+  }
+}
+function initApp(){
+  cargarRazas('perro');
+  cargarPat();
+  actualizarSteps(1);
+}
+
+function cargarRazas(tipo){
+  var sel = document.getElementById('raza');
+  var lista = tipo === 'perro' ? RAZAS_PERRO : RAZAS_GATO;
+  var html = '';
+  for(var i=0;i<lista.length;i++){
+    html += '<option value="'+lista[i]+'">'+lista[i]+'</option>';
+  }
+  sel.innerHTML = html;
+}
+
+function selTipo(tipo){
+  G.tipo = tipo;
+  document.getElementById('cardPerro').classList.toggle('selected', tipo==='perro');
+  document.getElementById('cardGato').classList.toggle('selected', tipo==='gato');
+  cargarRazas(tipo);
+  cargarPat();
+}
+
+// =====================================================
+// PATOLOGÍAS
+// =====================================================
+var PATS = [
+  {id:'irc', label:'🫘 Insuficiencia Renal (IRC)', esp:'ambas'},
+  {id:'obesidad', label:'⚖️ Obesidad / Sobrepeso', esp:'ambas'},
+  {id:'diabetes', label:'💉 Diabetes Mellitus', esp:'ambas'},
+  {id:'alergia', label:'🤧 Alergias Dérmicas/Alimentarias', esp:'ambas'},
+  {id:'pancreatitis', label:'🔥 Pancreatitis', esp:'ambas'},
+  {id:'dalmatian', label:'🌑 Urolitiasis (Dálmata)', esp:'perro'},
+  {id:'artritis', label:'🦴 Artritis / Displasia', esp:'ambas'},
+  {id:'hepatica', label:'🟡 Enfermedad Hepática', esp:'ambas'},
+  {id:'cardiaca', label:'❤️ Enfermedad Cardíaca', esp:'ambas'},
+  {id:'digestivo', label:'🌀 Problemas Digestivos', esp:'ambas'},
+  {id:'dental', label:'🦷 Problemas Dentales', esp:'ambas'},
+  {id:'ninguna', label:'✅ Sin patologías conocidas', esp:'ambas'},
+];
+
+function cargarPat(){
+  var grid = document.getElementById('patGrid');
+  var html = '';
+  for(var i=0;i<PATS.length;i++){
+    var p = PATS[i];
+    if(p.esp !== 'ambas' && p.esp !== G.tipo) continue;
+    html += '<div class="pat-check" id="pat-'+p.id+'" data-patid="'+p.id+'">'
+          + '<div class="chkbox" id="chk-'+p.id+'"></div>'
+          + '<span>'+p.label+'</span></div>';
+  }
+  grid.innerHTML = html;
+  G.patologias = [];
+  // Usar event delegation en el contenedor — funciona en todos los navegadores locales
+  grid.onclick = function(e){
+    var el = e.target.closest('[data-patid]');
+    if(el) togglePat(el.getAttribute('data-patid'));
+  };
+}
+
+function togglePat(id){
+  var el = document.getElementById('pat-'+id);
+  var box = document.getElementById('chk-'+id);
+  if(!el) return;
+  if(id === 'ninguna'){
+    G.patologias = ['ninguna'];
+    var __pc=document.querySelectorAll('.pat-check');for(var __i=0;__i<__pc.length;__i++){__pc[__i].classList.remove('selected');}
+    var __cb=document.querySelectorAll('.chkbox');for(var __i=0;__i<__cb.length;__i++){__cb[__i].textContent='';}
+    el.classList.add('selected');
+    box.textContent = '✓';
+    return;
+  }
+  G.patologias = G.patologias.filter(function(x){ return x !== 'ninguna'; });
+  var ning = document.getElementById('pat-ninguna');
+  var ningbox = document.getElementById('chk-ninguna');
+  if(ning) ning.classList.remove('selected');
+  if(ningbox) ningbox.textContent = '';
+
+  var idx = G.patologias.indexOf(id);
+  if(idx >= 0){
+    G.patologias.splice(idx,1);
+    el.classList.remove('selected');
+    box.textContent = '';
+  } else {
+    G.patologias.push(id);
+    el.classList.add('selected');
+    box.textContent = '✓';
+  }
+}
+
+function selDieta(t){
+  G.dieta = t;
+  var _diet=['dietNatural','dietComercial','dietMixta'];
+  for(var _di=0;_di<_diet.length;_di++){ document.getElementById(_diet[_di]).classList.remove('selected'); }
+  var map = {natural:'dietNatural', comercial:'dietComercial', mixta:'dietMixta'};
+  document.getElementById(map[t]).classList.add('selected');
+  document.getElementById('infoMixta').style.display = (t==='mixta') ? 'flex' : 'none';
+}
+
+// =====================================================
+// NAVEGACIÓN
+// =====================================================
+function irSec(n){
+  if(n > 1 && !validar(n-1)) return;
+  var __s=document.querySelectorAll('.section');for(var __i=0;__i<__s.length;__i++){__s[__i].classList.remove('active');}
+  document.getElementById('seccion'+n).classList.add('active');
+  actualizarSteps(n);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function validar(n){
+  if(n===1){
+    var nom = document.getElementById('nombre').value.trim();
+    var ps = parseFloat(document.getElementById('peso').value);
+    var ed = parseFloat(document.getElementById('edadNum').value);
+    if(!nom){ mostrarError('Ingresa el nombre de tu mascota', 'nombre'); return false; }
+    if(!ps||ps<=0){ mostrarError('Ingresa un peso válido', 'peso'); return false; }
+    if(isNaN(ed)||ed<0){ mostrarError('Ingresa la edad', 'edadNum'); return false; }
+  }
+  return true;
+}
+
+function actualizarSteps(n){
+  for(var i=1;i<=4;i++){
+    var el = document.getElementById('st'+i);
+    if(!el) continue;
+    el.classList.remove('active','done');
+    if(i<n) el.classList.add('done');
+    else if(i===n) el.classList.add('active');
+    var ln = document.getElementById('ln'+i);
+    if(ln) ln.classList.toggle('done', i<n);
+  }
+}
+
+// =====================================================
+// CÁLCULO NUTRICIONAL
+// =====================================================
+function calcRER(peso){
+  return Math.round(70 * Math.pow(peso, 0.75));
+}
+
+function calcK(){
+  var sexo = document.getElementById('sexo').value;
+  var act = document.getElementById('actividad').value;
+  var bcs = document.getElementById('bcs').value;
+  var en = parseFloat(document.getElementById('edadNum').value)||0;
+  var eu = document.getElementById('edadUnidad').value;
+  var em = eu==='anos' ? en*12 : en;
+  var cast = sexo.indexOf('castrado') >= 0;
+  var tipo = G.tipo;
+
+  if(tipo==='gato'){
+    if(em < 12) return 2.5;
+    if(bcs==='obeso' || G.patologias.indexOf('obesidad')>=0) return 1.0;
+    if(cast) return 1.2;
+    return 1.4;
+  }
+  // Perro
+  if(em < 4) return 3.0;
+  if(em < 12) return 2.0;
+  if(bcs==='obeso' || G.patologias.indexOf('obesidad')>=0) return 1.4;
+  var k = cast ? 1.6 : 1.8;
+  if(act==='sedentario') k -= 0.3;
+  if(act==='activo') k += 0.2;
+  if(act==='muy_activo') k += 0.4;
+  if(bcs==='sobrepeso') k -= 0.2;
+  if(bcs==='delgado') k += 0.2;
+  return Math.round(k*10)/10;
+}
+
+function calcGramos(kcal, dieta){
+  if(dieta==='comercial') return Math.round(kcal/3.5);
+  if(dieta==='natural') return Math.round(kcal/1.5);
+  return Math.round(kcal/2.0);
+}
+
+function calcComidas(){
+  var en = parseFloat(document.getElementById('edadNum').value)||0;
+  var eu = document.getElementById('edadUnidad').value;
+  var em = eu==='anos' ? en*12 : en;
+  if(em < 4) return 4;
+  if(em < 12) return 3;
+  if(G.tipo==='gato') return 2;
+  return 2;
+}
+
+function etapaLabel(){
+  var en = parseFloat(document.getElementById('edadNum').value)||0;
+  var eu = document.getElementById('edadUnidad').value;
+  var em = eu==='anos' ? en*12 : en;
+  if(G.tipo==='perro'){
+    if(em<4) return 'Cachorro <4 meses';
+    if(em<12) return 'Cachorro en crecimiento';
+    if(em<84) return 'Perro Adulto';
+    return 'Perro Senior';
+  } else {
+    if(em<12) return 'Gatito en crecimiento';
+    if(em<96) return 'Gato Adulto';
+    return 'Gato Senior';
+  }
+}
+
+function dietaLabel(){
+  if(G.dieta==='natural') return 'Dieta Natural BARF';
+  if(G.dieta==='comercial') return 'Alimento Comercial';
+  return 'Dieta Mixta';
+}
+
+// =====================================================
+// GENERACIÓN DE INGREDIENTES CON CANTIDADES
+// =====================================================
+// Retorna array de ingredientes con gramos calculados dinámicamente
+function calcIngredientes(tipo, dieta, esAve, totalG, patologias, esComidaPrincipal){
+  var g = totalG;
+  var ings = [];
+
+  if(dieta === 'natural' || (dieta === 'mixta' && !esComidaPrincipal)){
+    if(tipo === 'perro'){
+      // Proporciones: 60% proteína+hueso, 15% vegetales, 10% vísceras, 5% fruta, 10% complementos
+      var protG = Math.round(g * 0.50);
+      var huesoG = Math.round(g * 0.10);
+      var viscG = Math.round(g * 0.10);
+      var vegG = Math.round(g * 0.15);
+      var complG = Math.round(g * 0.10);
+      var frutaG = Math.round(g * 0.05);
+
+      if(patologias.indexOf('pancreatitis')>=0){
+        // Solo magra cocida
+        ings.push({ic:'🍗', n: esAve ? 'Pechuga de pollo cocida (magra)' : 'Carne de res magra cocida', g:Math.round(g*0.65), prep:'Cocida al vapor o hervida, sin grasa', tipo:'p'});
+        ings.push({ic:'🥕', n:'Zanahoria cocida', g:Math.round(g*0.20), prep:'Hervida y troceada', tipo:'v'});
+        ings.push({ic:'🎃', n:'Calabaza cocida', g:Math.round(g*0.15), prep:'Hervida, rica en fibra saciante', tipo:'v'});
+        return ings;
+      }
+      if(patologias.indexOf('irc')>=0){
+        ings.push({ic:'🥚', n:'Clara de huevo cocida', g:Math.round(g*0.50), prep:'Mayor valor biológico, bajo fósforo', tipo:'p'});
+        ings.push({ic:'🍗', n: esAve ? 'Pollo magro cocido' : 'Tilapia al vapor', g:Math.round(g*0.25), prep:'Sin huesos. Proteína de alta calidad', tipo:'p'});
+        ings.push({ic:'🎃', n:'Calabaza cocida', g:Math.round(g*0.15), prep:'Fibra + hidratación', tipo:'v'});
+        ings.push({ic:'🥕', n:'Zanahoria cocida', g:Math.round(g*0.10), prep:'Betacarotenos, fibra suave', tipo:'v'});
+        return ings;
+      }
+      if(patologias.indexOf('diabetes')>=0){
+        ings.push({ic:'🍗', n: esAve ? 'Pollo con hueso carnoso crudo/cocido' : 'Sardina fresca al vapor', g:protG+huesoG, prep:'Alta proteína, sin carbohidratos añadidos', tipo:'p'});
+        ings.push({ic:'🎃', n:'Calabaza cocida (fibra reguladora glucemia)', g:vegG+complG, prep:'Índice glucémico bajo. Fibra soluble prebiótica', tipo:'v'});
+        ings.push({ic:'🥩', n: esAve ? 'Hígado de pollo' : 'Corazón de res', g:viscG, prep:'Máx. 10% de la dieta total', tipo:'vi'});
+        ings.push({ic:'🫒', n:'Aceite de salmón', g:5, prep:'5 ml/día — Omega-3 antiinflamatorio', tipo:'s'});
+        return ings;
+      }
+
+      ings.push({ic:'🍗', n: esAve ? 'Pollo con hueso carnoso (cuarto trasero/cuellos)' : 'Sardina fresca o carne de res magra', g:protG+huesoG, prep: esAve ? 'Crudo o cocido. Fuente principal Ca:P natural' : 'Al vapor o cocida. Omega-3 + hierro hemo', tipo:'p'});
+      ings.push({ic:'🥩', n: esAve ? 'Hígado de pollo' : 'Hígado de res (máx. 1x/semana)', g:viscG, prep:'Víscera multivitamínica: Vit. A, B12, hierro, zinc. No exceder 10% dieta', tipo:'vi'});
+      ings.push({ic:'🥕', n:'Zanahoria + Calabaza', g:vegG, prep:'Cocidas y trituradas. Fibra, betacarotenos, prebiótico intestinal', tipo:'v'});
+      ings.push({ic:'🌾', n:'Arroz integral cocido', g:complG, prep:'Fuente de energía de digestión lenta. Puede omitirse en dieta estrictamente BARF', tipo:'c'});
+      ings.push({ic:'🍎', n: esAve ? 'Manzana sin semillas' : 'Papaya madura', g:frutaG, prep:'Antioxidante natural. Sin semillas. Pequeña cantidad', tipo:'f'});
+      ings.push({ic:'🫒', n:'Aceite de salmón', g:5, prep:'5 ml/día — Omega-3 EPA/DHA esencial', tipo:'s'});
+
+    } else {
+      // GATO — 55-60% músculo, 25-30% hueso carnoso, 10-15% vísceras, 5% vegetal
+      var muscG = Math.round(g*0.55);
+      var huGat = Math.round(g*0.25);
+      var visGat = Math.round(g*0.15);
+      var vegGat = Math.round(g*0.05);
+
+      if(patologias.indexOf('irc')>=0){
+        ings.push({ic:'🍗', n: esAve ? 'Pechuga de pollo al vapor' : 'Tilapia fresca al vapor', g:Math.round(g*0.75), prep:'Proteína de alta digestibilidad. Sin fósforo excesivo. SIN huesos', tipo:'p'});
+        ings.push({ic:'💊', n:'Taurina en polvo (suplemento)', g:0.5, prep:'0.5g/día OBLIGATORIO. Los gatos no sintetizan taurina', tipo:'s'});
+        ings.push({ic:'🎃', n:'Calabaza cocida triturada', g:Math.round(g*0.15), prep:'Hidratación + fibra. Bajo en fósforo', tipo:'v'});
+        ings.push({ic:'🫒', n:'Aceite de salmón', g:3, prep:'3 ml/día — Omega-3. Protección renal', tipo:'s'});
+        return ings;
+      }
+
+      ings.push({ic:'🍗', n: esAve ? 'Músculo de pollo/pavo (sin hueso)' : 'Salmón fresco o sardina al vapor', g:muscG, prep: esAve ? 'Crudo o cocido. Proteína principal del carnívoro obligado' : 'Al vapor. Omega-3 EPA/DHA + taurina natural', tipo:'p'});
+      ings.push({ic:'🦴', n: esAve ? 'Cuello de pollo triturado (hueso carnoso)' : 'Sardinas pequeñas enteras (espinas blandas)', g:huGat, prep:'Fuente natural de calcio. Relación Ca:P ideal 1.2:1. NO en IRC', tipo:'c'});
+      ings.push({ic:'🫀', n:'Corazón de pollo', g:Math.round(visGat*0.6), prep:'Taurina natural + CoQ10 + hierro. CRÍTICO para gatos', tipo:'vi'});
+      ings.push({ic:'🍖', n: esAve ? 'Hígado de pollo' : 'Hígado de res (máx. 10g)', g:Math.round(visGat*0.4), prep:'Vitamina A preformada. Los gatos NO convierten betacaroteno. Máx. 15% dieta total', tipo:'vi'});
+      ings.push({ic:'🥕', n:'Zanahoria fina rallada o calabaza', g:vegGat, prep:'Mínimo vegetal. El gato es carnívoro obligado — solo fibra de apoyo', tipo:'v'});
+      ings.push({ic:'💊', n:'Taurina en polvo', g:0.5, prep:'0.5g/día si dieta es cocida. OBLIGATORIO: déficit causa ceguera y miocardiopatía', tipo:'s'});
+      ings.push({ic:'🫒', n:'Aceite de salmón', g:3, prep:'3 ml/día — Omega-3. Piel, articulaciones, función renal', tipo:'s'});
+    }
+  } else if(dieta === 'comercial' || (dieta === 'mixta' && esComidaPrincipal)){
+    // Comercial: por peso del animal
+    var peso = parseFloat(document.getElementById('peso').value)||10;
+    var marcas_p = ['Royal Canin Adult','Hills Science Diet Adult','Purina Pro Plan Adult','Pro Balance Adult','Canidae Adult'];
+    var marcas_g = ['Royal Canin Indoor','Hills Science Diet Cat','Purina Cat Chow','Whiskas Adult','Royal Canin Sensible'];
+    var marcas = G.tipo==='perro' ? marcas_p : marcas_g;
+    var marcaEleg = marcas[Math.floor(Math.random()*marcas.length)];
+    ings.push({ic:'🏪', n:marcaEleg+' (croquetas/lata)', g:g, prep:'Pesar con báscula. Dividir en '+calcComidas()+' tomas iguales de '+Math.round(g/calcComidas())+'g c/u. Agua fresca disponible siempre', tipo:'com'});
+    ings.push({ic:'💧', n:'Agua fresca', g:0, prep:'Libre acceso todo el día. Fundamental para función renal y digestión', tipo:'v'});
+  }
+  return ings;
+}
+
+// =====================================================
+// GENERAR PLAN
+// =====================================================
+function generarPlan(){
+  if(!validar(1)){ irSec(1); return; }
+  var __s=document.querySelectorAll('.section');for(var __i=0;__i<__s.length;__i++){__s[__i].classList.remove('active');}
+  document.getElementById('loading').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(function(){
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('seccion4').classList.add('active');
+    construirResultado();
+    actualizarSteps(4);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }, 1500);
+}
+
+function construirResultado(){
+  var nombre = document.getElementById('nombre').value || 'Tu mascota';
+  var raza = document.getElementById('raza').value || '—';
+  var peso = parseFloat(document.getElementById('peso').value);
+  var en = parseFloat(document.getElementById('edadNum').value)||0;
+  var eu = document.getElementById('edadUnidad').value;
+  var bcs = document.getElementById('bcs').value;
+
+  var rer = calcRER(peso);
+  var k = calcK();
+  var rem = Math.round(rer * k);
+  if(bcs==='sobrepeso') rem = Math.round(rem*0.8);
+  if(bcs==='obeso') rem = Math.round(rem*0.7);
+  if(bcs==='delgado') rem = Math.round(rem*1.1);
+  // Ajuste IRC: reducir calorías 10%
+  if(G.patologias.indexOf('irc')>=0) rem = Math.round(rem*0.90);
+
+  G.rer = rer; G.rem = rem;
+  G.gramos = calcGramos(rem, G.dieta);
+  G.comidas = calcComidas();
+
+  document.getElementById('res-titulo').textContent = 'Plan Nutricional de '+nombre;
+  document.getElementById('res-subtitulo').textContent = raza+' · '+en+' '+eu+' · '+peso+' kg · '+dietaLabel();
+  document.getElementById('res-badge').textContent = (G.tipo==='perro'?'🐶':'🐱')+' '+etapaLabel();
+  document.getElementById('res-rer').textContent = rer;
+  document.getElementById('res-rem').textContent = rem;
+  document.getElementById('res-gramos').textContent = G.gramos+'g';
+  document.getElementById('res-comidas').textContent = G.comidas+'x';
+
+  mostrarAlertasPat();
+  selSemana(1, document.querySelector('.week-tab'));
+  mostrarSuplem();
+
+  document.getElementById('resultado').style.display = 'block';
+}
+
+// =====================================================
+// SEMANAS Y DÍAS
+// =====================================================
+// Nombres de recetas por semana/día
+var RECETAS = {
+  perro: {
+    ave: [
+      {n:'Cuarto trasero de pollo con verduras', d:'Receta base semanal: pollo con hueso carnoso crudo o cocido + hígado de pollo + zanahoria+calabaza + arroz integral. Completa en macros.'},
+      {n:'Cuellos de pollo + espinaca y boniato', d:'Cuellos de pollo crudos (calcio natural) + espinaca blanqueada + boniato cocido. Alta digestibilidad.'},
+      {n:'Pavo molido con verduras mixtas', d:'Proteína hipoalergénica. Ideal para mascotas con sensibilidades. Pavo cocido + mix vegetal + arroz.'},
+      {n:'Huevo revuelto + pollo + brócoli', d:'El huevo tiene BV 100 (mayor valor biológico). Pechuga cocida + huevo + brócoli al vapor.'},
+      {n:'Pechuga de pollo + hígado + zanahoria', d:'Pechuga magra + hígado cocido (vitaminas B) + zanahoria + aceite de salmón.'},
+      {n:'Día BARF completo de pollo', d:'Ración totalmente cruda: cuarto trasero + hígado + zanahoria + manzana. Máximo aporte enzimático.'},
+      {n:'Pavo + arroz integral + manzana', d:'Receta digestiva dominical. Proteína suave + carbohidrato de digestión lenta + antioxidante natural.'},
+    ],
+    roja: [
+      {n:'Sardinas al vapor + arroz integral', d:'Sardinas frescas completas al vapor. Omega-3 EPA/DHA natural. Espinas blandas = calcio.'},
+      {n:'Salmón + boniato cocido', d:'Salmón al vapor + boniato. Vitamina D, B12, Omega-3. Excelente para piel y articulaciones.'},
+      {n:'Atún fresco + huevo + brócoli', d:'Atún natural al vapor + huevo duro + brócoli. Proteína completa baja en grasa.'},
+      {n:'Carne de res molida + calabaza + aceite de salmón', d:'Res magra cocida + calabaza + aceite de salmón. Hierro hemo + Omega-3.'},
+      {n:'Tilapia al vapor + zanahoria + apio', d:'Pescado blanco bajo en grasa. Proteína de alta calidad, ideal semanas de rotación.'},
+      {n:'Mix proteína roja/mar: res + salmón + hígado', d:'Combinación festiva: res + salmón + hígado de res. Plan completo en macros y micros.'},
+      {n:'Salmón + pepino + huevo duro', d:'Menú refrescante antioxidante. Salmón desmenuzado + pepino + huevo. Suave y digestivo.'},
+    ]
+  },
+  gato: {
+    ave: [
+      {n:'Muslo de pollo crudo con corazón', d:'BARF felino: muslo desmenuzado crudo + corazón de pollo (taurina) + calabaza mínima. Carnívoro obligado.'},
+      {n:'Corazón de pollo + yema de huevo', d:'Taurina natural del corazón + vitamina A preformada de la yema. Combo felino esencial.'},
+      {n:'Pavo molido + aceite de salmón', d:'Proteína hipoalergénica + Omega-3. Ideal para gatos con sensibilidades dérmicas.'},
+      {n:'Atún fresco al vapor + algas nori', d:'Taurina marina + Omega-3. Las algas aportan yodo natural. SOLO atún fresco, nunca enlatado frecuente.'},
+      {n:'BARF felino completo de pollo', d:'Ración completa: músculo + hueso carnoso + hígado + corazón + zanahoria triturada mínima.'},
+      {n:'Pollo + yema + calabaza triturada', d:'Pechuga + yema cocida + calabaza. Fibra prebiótica suave. Vitamina A activa de la yema.'},
+      {n:'Pechuga en caldo casero sin sal', d:'Pollo cocido en caldo + caldo añadido al plato. Hidratación extra (los gatos beben poco naturalmente).'},
+    ],
+    roja: [
+      {n:'Salmón fresco + corazón de pollo', d:'Omega-3 + taurina del corazón. Combo anti-inflamatorio premium para salud renal y cardíaca.'},
+      {n:'Tilapia fresca + riñón de pollo', d:'Pescado blanco bajo en grasa + riñón (B12, selenio). Rotación semanal de proteínas.'},
+      {n:'Sardinas enteras pequeñas al vapor', d:'Espinas blandas = calcio+fósforo balanceados naturalmente. Omega-3. Textura atractiva para felinos.'},
+      {n:'Carne de res magra + yema de huevo', d:'Hierro hemo + vitamina A preformada. Textura suave para gatos mayores o con dental.'},
+      {n:'Atún + calabaza + aceite de salmón', d:'Omega-3 + hidratación de la calabaza + fibra suave. Anti-inflamatorio natural.'},
+      {n:'Mix festivo: corazón + sardina + hígado', d:'Plan completo: corazón (taurina) + sardina (Omega-3) + hígado (Vit. A). Menú de semana.'},
+      {n:'Salmón + espirulina en polvo', d:'Salmón al vapor + pizca de espirulina. Proteína vegetal completa, hierro, B12 para felinos.'},
+    ]
+  }
+};
+
+function selSemana(num, btn){
+  G.semana = num;
+  var __t=document.querySelectorAll('.week-tab');for(var __i=0;__i<__t.length;__i++){__t[__i].classList.remove('active');}
+  if(btn) btn.classList.add('active');
+  var esAve = (num===1||num===3);
+  var pill = document.getElementById('sem-pill');
+  if(pill){
+    pill.innerHTML = esAve
+      ? '🍗 Semanas 1 y 3 — Proteína de Ave: Pollo / Pavo (alta digestibilidad, rotación 1)'
+      : '🐟 Semanas 2 y 4 — Proteína Roja/Mar: Res / Sardina / Salmón (Omega-3, zinc, hierro)';
+  }
+  renderDias(num);
+  selDia(1);
+}
+
+function renderDias(sem){
+  var grid = document.getElementById('diasGrid');
+  var offset = (sem-1)*7;
+  var html = '';
+  for(var i=0;i<7;i++){
+    var diaNum = i+1;
+    var diaTotal = offset+i+1;
+    html += '<div class="day-btn" id="dayBtn'+i+'" data-dia="'+diaNum+'">'
+          + '<span class="dn">'+diaTotal+'</span>'
+          + '<span class="dl">'+DIAS_C[i]+'</span></div>';
+  }
+  grid.innerHTML = html;
+  grid.onclick = function(e){
+    var el = e.target;
+    while(el && el !== grid){
+      if(el.getAttribute('data-dia')){
+        selDia(parseInt(el.getAttribute('data-dia')));
+        return;
+      }
+      el = el.parentElement;
+    }
+  };
+}
+
+function selDia(diaNum){
+  G.dia = diaNum;
+  var __d=document.querySelectorAll('.day-btn');for(var __i=0;__i<__d.length;__i++){__d[__i].classList.remove('active');}
+  var btn = document.getElementById('dayBtn'+(diaNum-1));
+  if(btn) btn.classList.add('active');
+
+  var sem = G.semana;
+  var esAve = (sem===1||sem===3);
+  var diaTotal = (sem-1)*7 + diaNum;
+  var tipo = G.tipo;
+  var dieta = G.dieta;
+  var pat = G.patologias;
+
+  // Receta del día
+  var recLista = tipo==='perro'
+    ? (esAve ? RECETAS.perro.ave : RECETAS.perro.roja)
+    : (esAve ? RECETAS.gato.ave : RECETAS.gato.roja);
+  var rec = recLista[diaNum-1] || recLista[0];
+
+  // Título y kcal
+  document.getElementById('detTitulo').textContent = DIAS[diaNum-1]+' — Semana '+sem+' (Día '+diaTotal+'/28)';
+  var kpComida = Math.round(G.rem / G.comidas);
+  var gPorComida = Math.round(G.gramos / G.comidas);
+  document.getElementById('detKcal').textContent = G.rem+' kcal/día · '+G.gramos+'g totales · '+G.comidas+' comidas de '+gPorComida+'g · '+kpComida+' kcal c/u';
+
+  // Construir comidas
+  var html = '';
+  for(var c=0;c<G.comidas;c++){
+    var esMan = c===0;
+    var esMixComercial = (dieta==='mixta' && esMan);
+    var timeLabel = G.comidas===2
+      ? (esMan ? '☀️ MAÑANA (1ª comida)' : '🌙 NOCHE (2ª comida)')
+      : (c===0 ? '☀️ MAÑANA' : (c===1 ? '🌤️ MEDIODÍA' : '🌙 NOCHE'));
+
+    var ings = calcIngredientes(tipo, dieta, esAve, gPorComida, pat, esMixComercial);
+    var infoReceta = (dieta!=='comercial' && !esMixComercial) ? rec : null;
+
+    html += '<div class="comida-bloque">';
+    html += '<div class="comida-header">';
+    html += '<span class="comida-time">'+timeLabel+'</span>';
+    html += '<span class="comida-kcal-badge">'+kpComida+' kcal · '+gPorComida+'g</span>';
+    html += '</div>';
+
+    if(infoReceta){
+      html += '<div class="comida-name">'+infoReceta.n+'</div>';
+      html += '<div class="comida-desc">'+infoReceta.d+'</div>';
+    } else if(esMixComercial){
+      html += '<div class="comida-name">🏪 Alimento Comercial Premium</div>';
+      html += '<div class="comida-desc">Croquetas de alta calidad. Dividir la ración diaria en las comidas indicadas.</div>';
+    }
+
+    // Tabla de ingredientes
+    html += '<table class="ing-table">';
+    html += '<thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Preparación / Beneficio</th></tr></thead>';
+    html += '<tbody>';
+    for(var ii=0;ii<ings.length;ii++){
+      var ing = ings[ii];
+      var gStr = ing.g > 0 ? ing.g+'g' : 'Al gusto';
+      if(ing.n.indexOf('Aceite')>=0 || ing.n.indexOf('Taurina')>=0) gStr = (ing.n.indexOf('Taurina')>=0 ? '0.5g' : '5ml');
+      if(ing.n.indexOf('aceite de salmón')>=0 && tipo==='gato') gStr = '3ml';
+      var tagClass = {p:'tag-p',vi:'tag-p',v:'tag-v',s:'tag-o',c:'tag-f',com:'tag-com',f:'tag-f'}[ing.tipo]||'tag-v';
+      var tagLbl = {p:'Proteína',vi:'Víscera',v:'Vegetal',s:'Suplem.',c:'Cereal',com:'Comercial',f:'Fruta'}[ing.tipo]||'';
+      html += '<tr><td><span class="ing-icon">'+ing.ic+'</span>'+ing.n+' <span class="tag '+tagClass+'">'+tagLbl+'</span></td>';
+      html += '<td>'+gStr+'</td>';
+      html += '<td>'+ing.prep+'</td></tr>';
+    }
+    html += '</tbody></table>';
+
+    // Nota nutricional según patología
+    if(pat.indexOf('pancreatitis')>=0){
+      html += '<p style="font-size:12px;color:#92400E;background:#FFFBEB;padding:7px 10px;border-radius:8px;margin-top:8px;">⚕️ <strong>Pancreatitis activa:</strong> Todo cocido al vapor/hervido. Sin aceites extra. Grasa total &lt;10% MS. Sin carne de cerdo ni embutidos.</p>';
+    }
+    if(pat.indexOf('irc')>=0){
+      html += '<p style="font-size:12px;color:#1E40AF;background:#EFF6FF;padding:7px 10px;border-radius:8px;margin-top:8px;">🫘 <strong>IRC activa:</strong> Sin huesos crudos (exceso fósforo). Omega-3 aumentado. Proteína de alto valor biológico en cantidades moderadas.</p>';
+    }
+    if(pat.indexOf('diabetes')>=0){
+      html += '<p style="font-size:12px;color:#065F46;background:#ECFDF5;padding:7px 10px;border-radius:8px;margin-top:8px;">💉 <strong>Diabetes:</strong> Carbohidratos mínimos. Eliminar arroz en exceso. Alta proteína + fibra de calabaza para glucemia estable. Horarios fijos de comida.</p>';
+    }
+
+    html += '</div>'; // end comida-bloque
+  }
+
+  // Si es cachorro con 3-4 comidas, nota adicional
+  var en2 = parseFloat(document.getElementById('edadNum').value)||0;
+  var eu2 = document.getElementById('edadUnidad').value;
+  var em2 = eu2==='anos' ? en2*12 : en2;
+  if(em2 < 12 && G.comidas >= 3){
+    html += '<div class="comida-bloque" style="background:#F0FFF4;">';
+    html += '<div class="comida-header"><span class="comida-time">🍼 NOTA ESPECIAL — CACHORRO/GATITO</span></div>';
+    html += '<div class="comida-name">Requerimientos nutricionales de crecimiento (AAFCO)</div>';
+    html += '<div class="comida-desc">Durante el crecimiento la proteína mínima es 22.5% (perro) o 30% (gato) en materia seca. El calcio mínimo es 1.2%/1.0% respectivamente. Distribuir la ración total en '+(em2<4?'4':'3')+' comidas iguales. No sobrealimentar — el exceso de calcio en razas grandes causa displasia articular.</div>';
+    html += '</div>';
+  }
+
+  document.getElementById('detComidas').innerHTML = html;
+}
+
+// =====================================================
+// ALERTAS PATOLOGÍAS
+// =====================================================
+function mostrarAlertasPat(){
+  var c = document.getElementById('alertasPat');
+  if(G.patologias.indexOf('ninguna')>=0 || G.patologias.length===0){ c.innerHTML=''; return; }
+  var mapa = {
+    irc:{t:'Insuficiencia Renal Crónica',m:'Sin huesos crudos (fósforo). Omega-3 aumentado. Proteína moderada de alto valor biológico (clara de huevo). Hidratación extra.'},
+    obesidad:{t:'Obesidad',m:'Ración reducida al 70-80% del EM. Más calabaza para saciedad. Eliminar premios &gt;10% dieta. Ejercicio supervisado gradual.'},
+    diabetes:{t:'Diabetes Mellitus',m:'Carbohidratos simples al mínimo. Alta proteína + fibra de calabaza. Horarios fijos de comida. Control glucémico post-prandial.'},
+    alergia:{t:'Alergias Dérmicas/Alimentarias',m:'Proteína novel activa (solo pavo o pescado). Omega-3 aumentado (aceite de salmón). Sin colorantes ni conservantes. Eliminar pollo si hay sospecha.'},
+    pancreatitis:{t:'Pancreatitis',m:'Grasa &lt;10% materia seca. Dieta cocida solamente. Eliminar carnes grasas, panceta, embutidos. Solo magra al vapor.'},
+    dalmatian:{t:'Urolitiasis (Dálmata)',m:'Sin vísceras rojas (purinas). Dieta húmeda para hidratación y dilución de uratos. Agua abundante.'},
+    artritis:{t:'Artritis/Displasia',m:'Omega-3 terapéutico (aceite de salmón dosis alta). Cúrcuma+pimienta negra (perros). Colágeno (caldo de huesos). Control peso.'},
+    hepatica:{t:'Enfermedad Hepática',m:'Proteína moderada de fácil digestión. Sin hígado en exceso. Carbohidratos complejos. Sin grasas saturadas.'},
+    cardiaca:{t:'Enfermedad Cardíaca',m:'Sin sal añadida. Omega-3. Taurina (gatos). L-carnitina (perros grandes). Control de sodio total.'},
+    digestivo:{t:'Problemas Digestivos/Colitis',m:'Fibra soluble (calabaza). Probiótico específico para mascotas. Dieta cocida blanda. Eliminar proteínas difíciles de digerir.'},
+    dental:{t:'Problemas Dentales',m:'Huesos carnosos crudos supervisados para limpieza natural. Evitar azúcares. Revisar con veterinario para extracciones si necesario.'},
+  };
+  var html = '';
+  for(var i=0;i<G.patologias.length;i++){
+    var p = G.patologias[i];
+    if(mapa[p]){
+      html += '<div class="alert-box"><span class="alert-icon">⚕️</span><div class="alert-text">'
+            + '<h4>Ajuste nutricional: '+mapa[p].t+'</h4>'
+            + '<p>'+mapa[p].m+'</p></div></div>';
+    }
+  }
+  c.innerHTML = html;
+}
+
+// =====================================================
+// SUPLEMENTOS
+// =====================================================
+function mostrarSuplem(){
+  var base = [
+    {e:'🐟',n:'Aceite de Salmón (Omega-3)',d:'5-10 ml/día según peso. EPA/DHA anti-inflamatorio natural. Piel brillante, articulaciones, función renal.'},
+    {e:'🧂',n:'Calcio Balanceado',d:'Solo si la dieta no incluye huesos crudos. Carbonato de calcio o harina de huesos. NUNCA en exceso.'},
+    {e:'🌿',n:'Cúrcuma + Pimienta Negra',d:'Pizca pequeña para perros. Piperina activa curcumina. Anti-inflamatorio, antiox. NO dar a gatos en exceso.'},
+  ];
+  var gatosExtra = [
+    {e:'💊',n:'Taurina (OBLIGATORIO gatos)',d:'500mg/día si dieta es cocida. Sin taurina: ceguera progresiva y miocardiopatía dilatada. NRC 2006.'},
+    {e:'🥚',n:'Vitamina A preformada',d:'Yema de huevo o hígado 1x/semana. Los gatos NO convierten betacaroteno en vitamina A activa.'},
+  ];
+  var patExtra = {
+    irc:{e:'💧',n:'Omega-3 dosis terapéutica',d:'Dosis doble de aceite de salmón para protección glomerular y reducción de inflamación renal.'},
+    artritis:{e:'🦴',n:'Glucosamina + Condroitina',d:'Caldo de huesos natural o suplemento comercial. Regeneración de cartílago articular.'},
+    digestivo:{e:'🦠',n:'Probiótico Canino/Felino',d:'Lactobacillus acidophilus específico para mascotas. Equilibrio de flora intestinal.'},
+    alergia:{e:'🌸',n:'Zinc + Biotina',d:'Zinc y biotina para barrera epidérmica. Cicatrización y control de dermatitis atópica.'},
+    cardiaca:{e:'❤️',n:'L-Carnitina (perros)',d:'Síntesis endógena puede ser insuficiente en algunos perros con cardiopatía. Consultar veterinario.'},
+  };
+
+  var items = base.slice();
+  if(G.tipo==='gato') items = items.concat(gatosExtra);
+  for(var i=0;i<G.patologias.length;i++){
+    var p = G.patologias[i];
+    if(patExtra[p]) items.push(patExtra[p]);
+  }
+  var html = '';
+  for(var j=0;j<items.length;j++){
+    var s = items[j];
+    html += '<div class="suplem-card"><span class="se">'+s.e+'</span><h5>'+s.n+'</h5><p>'+s.d+'</p></div>';
+  }
+  document.getElementById('suplGrid').innerHTML = html;
+
+  // Lista negra
+  var proh = ['🧅 Cebolla y Ajo','🍇 Uvas y Pasas','🍫 Chocolate','🌿 Tomate verde','🥦 Puerro','☕ Cafeína/Té','🍬 Xilitol (chicles)','🥑 Aguacate','🍺 Alcohol','🦴 Huesos cocinados'];
+  if(G.tipo==='gato') proh = proh.concat(['🐟 Atún enlatado frecuente (sal/mercurio)','🥚 Clara cruda (avidina bloquea biotina)','🍖 Hígado en exceso (hipervitaminosis A)']);
+  if(G.patologias.indexOf('irc')>=0) proh = proh.concat(['🦴 Huesos crudos (exceso fósforo)','🧂 Alimentos salados/procesados']);
+  if(G.patologias.indexOf('pancreatitis')>=0) proh = proh.concat(['🥓 Cerdo/Panceta/Embutidos','🫒 Aceites en exceso']);
+  if(G.patologias.indexOf('dalmatian')>=0) proh = proh.concat(['🫀 Vísceras rojas (purinas)','🦐 Mariscos (purinas)']);
+  if(G.patologias.indexOf('diabetes')>=0) proh = proh.concat(['🍞 Pan/Harinas refinadas','🍚 Arroz blanco en exceso']);
+
+  var lhtml = '';
+  for(var k=0;k<proh.length;k++) lhtml += '<span class="proh-tag">'+proh[k]+'</span>';
+  document.getElementById('lnItems').innerHTML = lhtml;
+}
+
+// =====================================================
+// PDF — Sin dependencias externas
+// =====================================================
+function descargarPDF(){
+  try{
+    var nombre = document.getElementById('nombre').value || 'Mascota';
+    var raza = document.getElementById('raza').value || '—';
+    var peso = document.getElementById('peso').value;
+    var tutor = document.getElementById('tutor').value || 'Tutor';
+    var ciudad = document.getElementById('ciudad').value || '';
+    var en = document.getElementById('edadNum').value;
+    var eu = document.getElementById('edadUnidad').value;
+    var med = document.getElementById('medicamentos').value || 'Ninguno';
+    var obs = document.getElementById('observaciones').value || 'Sin observaciones';
+    var fecha = new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'});
+    var patLabel = G.patologias.length && G.patologias[0]!=='ninguna'
+      ? G.patologias.map(function(p){ var m={irc:'Insuficiencia Renal',obesidad:'Obesidad',diabetes:'Diabetes',alergia:'Alergias',pancreatitis:'Pancreatitis',dalmatian:'Urolitiasis',artritis:'Artritis',hepatica:'Hepática',cardiaca:'Cardíaca',digestivo:'Digestivo',dental:'Dental'}; return m[p]||p; }).join(', ')
+      : 'Sin patologías conocidas';
+
+    var lineas = [];
+    lineas.push('════════════════════════════════════════════════════════');
+    lineas.push('           NUTRIP E T   C O L O M B I A');
+    lineas.push('   Consultoría Nutricional Profesional para Mascotas');
+    lineas.push('   AAFCO · FEDIAF 2024 · NRC 2006 · WSAVA');
+    lineas.push('════════════════════════════════════════════════════════');
+    lineas.push('');
+    lineas.push('PLAN NUTRICIONAL DE: '+nombre.toUpperCase());
+    lineas.push('Generado: '+fecha+'   |   Tutor: '+tutor+'   |   Ciudad: '+ciudad);
+    lineas.push('────────────────────────────────────────────────────────');
+    lineas.push('DATOS DE LA MASCOTA:');
+    lineas.push('  Especie:     '+(G.tipo==='perro'?'Perro':'Gato')+' — '+etapaLabel());
+    lineas.push('  Raza:        '+raza);
+    lineas.push('  Edad:        '+en+' '+eu);
+    lineas.push('  Peso:        '+peso+' kg');
+    lineas.push('  Sexo:        '+document.getElementById('sexo').options[document.getElementById('sexo').selectedIndex].text);
+    lineas.push('  Actividad:   '+document.getElementById('actividad').options[document.getElementById('actividad').selectedIndex].text);
+    lineas.push('  BCS:         '+document.getElementById('bcs').options[document.getElementById('bcs').selectedIndex].text);
+    lineas.push('  Patologías:  '+patLabel);
+    lineas.push('  Medicament.: '+med);
+    lineas.push('  Obs.:        '+obs);
+    lineas.push('');
+    lineas.push('CÁLCULO ENERGÉTICO (Estándar AAFCO/NRC):');
+    lineas.push('  RER = 70 × '+peso+'^0.75 = '+G.rer+' kcal/día');
+    lineas.push('  Factor k = '+calcK()+'  →  EM = '+G.rem+' kcal/día');
+    lineas.push('  Cantidad total/día = '+G.gramos+'g   |   Comidas/día = '+G.comidas+'   |   Tipo: '+dietaLabel());
+    lineas.push('  Cantidad por comida = '+Math.round(G.gramos/G.comidas)+'g  ('+Math.round(G.rem/G.comidas)+' kcal)');
+    lineas.push('════════════════════════════════════════════════════════');
+    lineas.push('');
+
+    var semanas = [1,2,3,4];
+    for(var s=0;s<semanas.length;s++){
+      var sem = semanas[s];
+      var esAve = (sem===1||sem===3);
+      var protLabel = esAve ? 'Proteina de Ave (Pollo/Pavo)' : 'Proteina Roja/Mar (Res/Sardina/Salmon)';
+      lineas.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+      lineas.push('SEMANA '+sem+' — '+protLabel);
+      lineas.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+      lineas.push('');
+
+      var recLista2 = G.tipo==='perro'
+        ? (esAve ? RECETAS.perro.ave : RECETAS.perro.roja)
+        : (esAve ? RECETAS.gato.ave : RECETAS.gato.roja);
+
+      var gPorCom = Math.round(G.gramos/G.comidas);
+      var kPorCom = Math.round(G.rem/G.comidas);
+
+      for(var d=0;d<7;d++){
+        var rec2 = recLista2[d] || recLista2[0];
+        var diaTotal2 = (sem-1)*7+d+1;
+        lineas.push('  DIA '+diaTotal2+' — '+DIAS[d]);
+        lineas.push('  Receta: '+rec2.n);
+        lineas.push('  Total dia: '+G.gramos+'g | '+G.rem+' kcal | '+G.comidas+' comidas de '+gPorCom+'g ('+kPorCom+' kcal c/u)');
+        lineas.push('');
+
+        for(var c2=0;c2<G.comidas;c2++){
+          var esManPDF = c2===0;
+          var esMixComPDF = (G.dieta==='mixta' && esManPDF);
+          var tlPDF = G.comidas===2 ? (esManPDF?'MAÑANA':'NOCHE') : (c2===0?'MAÑANA':(c2===1?'MEDIODIA':'NOCHE'));
+          lineas.push('    ['+tlPDF+' — '+gPorCom+'g / '+kPorCom+' kcal]');
+
+          var ings2 = calcIngredientes(G.tipo, G.dieta, esAve, gPorCom, G.patologias, esMixComPDF);
+          for(var ii2=0;ii2<ings2.length;ii2++){
+            var ig = ings2[ii2];
+            var gStr2 = ig.g > 0 ? ig.g+'g' : 'Al gusto';
+            if(ig.n.indexOf('Aceite')>=0 || ig.n.indexOf('aceite')>=0) gStr2 = G.tipo==='gato'?'3ml':'5ml';
+            if(ig.n.indexOf('Taurina')>=0 || ig.n.indexOf('taurina')>=0) gStr2 = '0.5g';
+            lineas.push('      - '+ig.ic+' '+ig.n+': '+gStr2);
+            lineas.push('        Prep: '+ig.prep);
+          }
+          lineas.push('');
+        }
+        lineas.push('  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·');
+        lineas.push('');
+      }
+    }
+
+    lineas.push('════════════════════════════════════════════════════════');
+    lineas.push('SUPLEMENTOS RECOMENDADOS:');
+    lineas.push('  - Aceite de salmon (Omega-3): 5ml/dia (perro) / 3ml/dia (gato)');
+    lineas.push('  - Calcio balanceado: Solo si dieta sin huesos crudos');
+    lineas.push('  - Curcuma + pimienta negra: Pizca pequeña (solo perros)');
+    if(G.tipo==='gato'){
+      lineas.push('  - Taurina: 500mg/dia si dieta cocida (OBLIGATORIO)');
+      lineas.push('  - Vitamina A preformada: Yema de huevo o higado 1x/semana');
+    }
+    lineas.push('');
+    lineas.push('ALIMENTOS PROHIBIDOS: Cebolla, Ajo, Uvas, Pasas, Chocolate,');
+    lineas.push('  Tomate verde, Puerro, Xilitol, Huesos cocinados, Aguacate.');
+    if(G.tipo==='gato') lineas.push('  Gatos ademas: Clara cruda, Higado en exceso, Atun enlatado frecuente.');
+    lineas.push('');
+    lineas.push('════════════════════════════════════════════════════════');
+    lineas.push('NOTA LEGAL: Este plan es orientativo y complementario a la');
+    lineas.push('supervision veterinaria. Formulacion comercial requiere');
+    lineas.push('profesional matriculado en COMVEZCOL. Res. ICA 061252/2020.');
+    lineas.push('════════════════════════════════════════════════════════');
+    lineas.push('NutriPet Colombia | www.nutripe tcolombia.com');
+    lineas.push('Fecha generacion: '+fecha);
+
+    var blob = new Blob([lineas.join('\n')], {type:'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'NutriPet_'+nombre.replace(/\s+/g,'_')+'_PlanMensual.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    // También ofrecer imprimir como PDF
+    // Imprimir automaticamente despues de descargar
+    setTimeout(function(){ window.print(); }, 800);
+
+  } catch(e){
+    console.error('Error PDF:', e);
+  }
+}
+
+// =====================================================
+// WHATSAPP
+// =====================================================
+function enviarWhatsApp(){
+  var nombre = document.getElementById('nombre').value || 'tu mascota';
+  var raza = document.getElementById('raza').value || '—';
+  var peso = document.getElementById('peso').value;
+  var en3 = document.getElementById('edadNum').value;
+  var eu3 = document.getElementById('edadUnidad').value;
+  var gCom = Math.round(G.gramos/G.comidas);
+  var kCom = Math.round(G.rem/G.comidas);
+
+  var msg = '🌿 *Plan Nutricional NutriPet Colombia*\n'
+    + '━━━━━━━━━━━━━━━━━━━━\n'
+    + '🐾 *Mascota:* '+nombre+' ('+raza+')\n'
+    + '📅 *Edad:* '+en3+' '+eu3+' | ⚖️ *Peso:* '+peso+' kg\n'
+    + '🍽️ *Dieta:* '+dietaLabel()+'\n'
+    + '🔥 *Calorías/día (EM):* '+G.rem+' kcal\n'
+    + '📦 *Cantidad/día:* '+G.gramos+'g en '+G.comidas+' comidas\n'
+    + '🥣 *Por comida:* '+gCom+'g | '+kCom+' kcal\n'
+    + '━━━━━━━━━━━━━━━━━━━━\n'
+    + (G.patologias.length && G.patologias[0]!=='ninguna' ? '⚕️ *Patologías:* '+G.patologias.join(', ')+'\n' : '')
+    + '━━━━━━━━━━━━━━━━━━━━\n'
+    + '✅ Plan basado en AAFCO · FEDIAF 2024 · WSAVA\n'
+    + '📄 Descarga el PDF completo del plan mensual.\n'
+    + '\n*Consultoría NutriPet Colombia* 🌿';
+
+  window.open('https://wa.me/?text='+encodeURIComponent(msg), '_blank');
+}
+
+function reiniciar(){
+
+  // Reset estado global
+  G.tipo='perro'; G.dieta='natural'; G.patologias=[];
+  G.rem=0; G.rer=0; G.gramos=0; G.comidas=2; G.semana=1; G.dia=1;
+
+  // Limpiar formulario
+  document.getElementById('nombre').value='';
+  document.getElementById('peso').value='';
+  document.getElementById('edadNum').value='';
+  document.getElementById('edadUnidad').value='anos';
+  document.getElementById('sexo').value='macho_entero';
+  document.getElementById('actividad').value='moderado';
+  document.getElementById('bcs').value='ideal';
+  document.getElementById('tutor').value='';
+  document.getElementById('medicamentos').value='';
+  document.getElementById('observaciones').value='';
+  document.getElementById('presupuesto').value='medio';
+  document.getElementById('suplementos').value='basico';
+
+  // Reset tipo mascota
+  document.getElementById('cardPerro').classList.add('selected');
+  document.getElementById('cardGato').classList.remove('selected');
+  cargarRazas('perro');
+
+  // Reset dieta
+  document.getElementById('dietNatural').classList.add('selected');
+  document.getElementById('dietComercial').classList.remove('selected');
+  document.getElementById('dietMixta').classList.remove('selected');
+  document.getElementById('infoMixta').style.display='none';
+
+  // Reset patologías
+  cargarPat();
+
+  // Reset resultado
+  document.getElementById('resultado').style.display='none';
+  document.getElementById('alertasPat').innerHTML='';
+
+  // Ir a sección 1
+  var __s=document.querySelectorAll('.section');for(var __i=0;__i<__s.length;__i++){__s[__i].classList.remove('active');}
+  document.getElementById('seccion1').classList.add('active');
+  actualizarSteps(1);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Ejecutar al cargar — compatible con todos los navegadores offline
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>
